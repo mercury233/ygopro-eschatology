@@ -67,11 +67,8 @@ function c61665245.spfilter3(c,e,tp,rac)
 end
 function c61665245.sptg2(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 	local c=e:GetHandler()
-	local zone={}
-	zone[0]=c:GetLinkedZone(0)
-	zone[1]=c:GetLinkedZone(1)
 	local lg=c:GetLinkedGroup()
-	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c61665245.spfilter_chkc(chkc,e,tp,lg,e:GetLabel()) end
+	if chkc then return chkc:IsLocation(LOCATION_MZONE) and c61665245.spfilter_chkc(chkc,e,tp,lg,e:GetLabel()) end
 	if chk==0 then return Duel.IsExistingTarget(c61665245.spfilter2,tp,LOCATION_MZONE,LOCATION_MZONE,1,nil,e,tp,lg) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TARGET)
 	local g=Duel.SelectTarget(tp,c61665245.spfilter2,tp,LOCATION_MZONE,LOCATION_MZONE,1,1,nil,e,tp,lg)
